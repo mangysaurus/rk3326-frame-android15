@@ -1,0 +1,14 @@
+# TEMPORARY root hook for taking a backup (see docs/backup.md). Do not leave this installed.
+# Added to a Magisk-patched boot ramdisk as overlay.d/frame-root.rc. Running
+#   adb shell setprop debug.frame.rootcmd run
+# executes /data/local/tmp/rootcmd.sh as root once.
+service framerootcmd /system/bin/sh /data/local/tmp/rootcmd.sh
+    user root
+    group root
+    seclabel u:r:magisk:s0
+    oneshot
+    disabled
+
+on property:debug.frame.rootcmd=run
+    setprop debug.frame.rootcmd started
+    start framerootcmd

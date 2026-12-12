@@ -136,10 +136,10 @@ accounts, so do it right after the wipe.
 ### 10. Your own boot logo (optional)
 ```
 python3 scripts/rkres.py stock-boot.img res/          # lists logo.bmp / logo_kernel.bmp etc.
-python3 scripts/replace-boot-logo.py stock-boot.img my-logo.png boot-logo.img
+python3 scripts/replace-boot-logo.py stock-boot.img examples/boot-logo-example.png boot-logo.img   # or your own PNG
 adb reboot fastboot && fastboot flash boot boot-logo.img && fastboot reboot
 ```
-Any image works; it is letterboxed to 1920×1080.
+`examples/boot-logo-example.png` is a neutral placeholder. Any image works; it is letterboxed to 1920×1080.
 
 ### Repair / rescue
 Keep a copy of every image you flashed. Any partition can be re-flashed from fastbootd
